@@ -1,185 +1,21 @@
 <script setup lang="ts">
-import { ref, onMounted, onUnmounted } from "vue";
+import { onMounted } from 'vue'
+import { useRouter } from 'vue-router'
 
-import AppHeader from "../components/AppHeader/AppHeader.vue";
-import MobileStickyHeader from "../components/MobileStickyHeader/MobileStickyHeader.vue";
-import NewsBreadcrumb from "../components/NewsCard/NewsBreadcrumb.vue";
-import NewsTag from "../components/NewsCard/NewsTag.vue";
-import NewsExitButton from "../components/NewsCard/NewsExitButton.vue";
-import NewsNextArticle from "../components/NewsNextArtilcle/NewsNextArticle.vue";
-import MobileBottomBar from "../components/MobileBottomBar/MobileBottomBar.vue";
-
-const isScrolled = ref(false);
-const showMobileStickyHeader = ref(false);
-
-const newsContainer = ref<HTMLElement | null>(null);
-const newsTitle = ref<HTMLElement | null>(null);
-
-const ARTICLE_TITLE = "Средняя ставка по ипотеке в России превысила 8%";
-const ARTICLE_DATE = "06.10.2023";
-
-const handleScroll = (): void => {
-  if (newsContainer.value) {
-    isScrolled.value = newsContainer.value.scrollTop > 10;
-  }
-
-  if (newsTitle.value) {
-    const rect = newsTitle.value.getBoundingClientRect();
-    showMobileStickyHeader.value = rect.bottom <= 70;
-  }
-};
+const DEFAULT_SLUG = 'novogodnee-vesele-ot-kompanii-bsk-kak-proshla-yelkabsk-v-2023-godu'
+const router = useRouter()
 
 onMounted(() => {
-  newsContainer.value?.addEventListener("scroll", handleScroll);
-});
-
-onUnmounted(() => {
-  newsContainer.value?.removeEventListener("scroll", handleScroll);
-});
+  try {
+    router.replace(`/news/${DEFAULT_SLUG}`)
+  } catch (e) {
+    window.location.href = `/news/${DEFAULT_SLUG}`
+  }
+})
 </script>
 
 <template>
-  <section class="news-page">
-    <div class="news-page__container">
-      <AppHeader />
-
-      <MobileStickyHeader :visible="showMobileStickyHeader" />
-
-      <main
-        ref="newsContainer"
-        class="news-popup"
-        :class="{ 'news-popup--scrolled': isScrolled }"
-      >
-        <div class="news-popup__inner">
-          <NewsExitButton />
-
-          <NewsBreadcrumb :article-title="ARTICLE_TITLE" />
-
-          <NewsTag class="news-popup__tags" />
-
-          <h1 ref="newsTitle" class="news-popup__title">
-            {{ ARTICLE_TITLE }}
-          </h1>
-
-          <p class="news-popup__date">{{ ARTICLE_DATE }}</p>
-
-          <NewsNextArticle />
-        </div>
-      </main>
-
-      <MobileBottomBar />
-    </div>
-  </section>
+  <div />
 </template>
 
-<style lang="scss" scoped>
-@use "@/assets/styles/base/variables" as *;
-@use "@/assets/styles/base/mixins" as *;
-
-.news-page {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  width: 100%;
-
-  &__container {
-    max-width: $container-max-width;
-    margin: 0 auto;
-    padding-inline: $container-padding;
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    width: 100%;
-
-    @include mobile {
-      max-width: 100%;
-      padding-inline: $container-padding-mobile;
-    }
-
-    @include tablet-lg-only {
-      padding-inline: $container-padding-tablet;
-    }
-  }
-}
-
-.news-popup {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background-color: $color-bg-white;
-  border-top-left-radius: $header-radius;
-  border-top-right-radius: $header-radius;
-  flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  min-height: 0;
-  @include scrollbar-hidden;
-  transition: box-shadow 0.3s ease;
-
-  &--scrolled {
-    box-shadow: $shadow-scrolled;
-  }
-
-  &__inner {
-    max-width: $content-max-width;
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-
-    @include mobile {
-      max-width: 100%;
-      padding-inline: 20px;
-    }
-
-    @include tablet-lg-only {
-      max-width: 100%;
-      padding-inline: 24px;
-    }
-
-    @include desktop-sm-only {
-      max-width: 920px;
-    }
-  }
-
-  &__tags {
-    margin-top: 32px;
-  }
-
-  &__title {
-    margin-top: 16px;
-    @include font-unbounded(48px, 56px);
-    color: $color-text-primary;
-
-    @include mobile {
-      font-size: 24px;
-      line-height: 24px;
-    }
-
-    @include tablet-lg-only {
-      font-size: 36px;
-      line-height: 44px;
-    }
-
-    @include desktop-sm-only {
-      font-size: 42px;
-      line-height: 50px;
-    }
-  }
-
-  &__date {
-    margin-top: 16px;
-    @include font-onest-medium(16px, 16px);
-    letter-spacing: 4%;
-    color: $color-text-muted;
-    text-decoration: underline;
-    text-underline-offset: 4px;
-
-    @include mobile {
-      font-size: 14px;
-      line-height: 14px;
-    }
-  }
-}
-</style>
+<style scoped></style>

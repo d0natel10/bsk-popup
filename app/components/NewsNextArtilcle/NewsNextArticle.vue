@@ -1,34 +1,66 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import type { NextNews } from '../../types/news'
+const props = defineProps<{ nextNews?: NextNews | null }>()
+const emit = defineEmits<{
+  (e: 'open', slug: string): void
+}>()
+
+const flattened = computed(() => {
+  if (!props.nextNews || !props.nextNews.tags) return []
+  const all = props.nextNews.tags.flatMap((g: any) => (g.values || []).map((v: any) => ({ name: v.name, code: v.code })))
+
+  return all.filter((t: any, i: number, arr: any[]) => arr.findIndex(x => x.name === t.name) === i)
+})
+
+const openNext = () => {
+  if (!props.nextNews) {
+    console.warn('NextArticle: Следующая новость не найдена')
+    return
+  }
+
+  if (props.nextNews && props.nextNews.code) {
+    emit('open', props.nextNews.code)
+  }
+}
 </script>
 
 <template>
   <section class="next-article">
     <h2 class="next-article__heading">Следующая статья</h2>
     <div class="next-article__wrapper">
-      <div class="next-article__card">
+      <div class="next-article__card" @click="openNext">
         <div class="next-article__image-side">
           <div class="next-article__image-wrap">
             <img
               class="next-article__image"
-              src="/images/next-news.jpg"
-              alt="next article image"
+              :src="props.nextNews?.picture || '/images/next-news.jpg'"
+              :alt="props.nextNews?.title || 'next article image'"
               loading="lazy"
             />
-            <p class="next-article__image-date">06.10.2023</p>
+            <p class="next-article__image-date">{{ props.nextNews?.date || '06.10.2023' }}</p>
           </div>
         </div>
 
         <div class="next-article__content">
           <h3 class="next-article__title">
-            Правительство продлило «Льготную ипотеку» и расширило «Семейную».
+            {{ props.nextNews?.title || 'Правительство продлило «Льготную ипотеку» и расширило «Семейную».' }}
           </h3>
           <div class="next-article__tags">
-            <span class="next-article__tag next-article__tag--media"
-              >в СМИ</span
-            >
-            <div class="next-article__tag-badge">
-              <p class="next-article__tag-badge-text">Акции</p>
-            </div>
+            <template v-if="flattened.length">
+              <template v-for="(t, i) in flattened" :key="t.code + i">
+                <span v-if="i === 0" class="next-article__tag next-article__tag--media">{{ t.name }}</span>
+                <div v-else class="next-article__tag-badge">
+                  <p class="next-article__tag-badge-text">{{ t.name }}</p>
+                </div>
+              </template>
+            </template>
+            <template v-else>
+              <span class="next-article__tag next-article__tag--media">в СМИ</span>
+              <div class="next-article__tag-badge">
+                <p class="next-article__tag-badge-text">Акции</p>
+              </div>
+            </template>
           </div>
         </div>
       </div>
@@ -281,25 +313,6 @@
   &__tag-badge {
     @include tag-base;
     border: 1px solid $color-brand-red;
-
-    &::before {
-      content: "%";
-      width: 11px;
-      height: 11px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background: $color-brand-red;
-      color: $color-text-white;
-      font-size: 8px;
-      text-align: center;
-      font-weight: 500;
-      line-height: 1;
-      flex-shrink: 0;
-      padding-top: 1px;
-      margin-right: 8px;
-    }
   }
 
   &__tag-badge-text {
