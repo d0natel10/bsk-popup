@@ -1,0 +1,70 @@
+// Brand
+$color-brand-red:       #ca2250;
+$color-brand-red-hover: #e12a5d;
+$color-brand-purple:    #5b4481;
+
+// Gradient
+$gradient-brand: linear-gradient(
+  90deg,
+  #d52e52 0%,
+  #bd2d62 13.54%,
+  #982c7a 58.33%,
+  #6f2f83 85.94%,
+  #5a2569 100%
+);
+
+// Text
+$color-text-primary:   #423f3f;
+$color-text-muted:     #cfcfcf;
+$color-text-white:     #ffffff;
+
+// UI
+$color-bg-body:        #423f3fb2;
+$color-bg-white:       #ffffff;
+$color-bg-light:       #f3f3f3;
+$color-divider:        #423f3f33;
+
+// Shadows
+$shadow-card:          0 6px 18px rgba(30, 26, 35, 0.04);
+$shadow-card-hover:    0 16px 40px rgba(99, 40, 90, 0.12), 0 6px 18px rgba(99, 40, 90, 0.06);
+$shadow-arrow:         0 4px 12px #1e1a230d, 0 2px 6px #5912731a, 0 1px 2px #3e4a5905;
+$shadow-arrow-hover:   0 20px 48px rgba(99, 40, 90, 0.12), 0 8px 22px rgba(99, 40, 90, 0.08);
+$shadow-header:        0 8px 20px rgba(32, 35, 38, 0.08);
+$shadow-exit:          -8px 8px 24px rgba(0, 0, 0, 0.15);
+$shadow-scrolled:      inset 0 12px 20px -12px rgba(0, 0, 0, 0.8);
+$shadow-brand:         0 0 12px rgba(213, 46, 82, 0.45), 0 0 24px rgba(152, 44, 122, 0.25);
+
+
+// Typography
+$font-unbounded: "Unbounded-bold-custom", sans-serif;
+$font-onest-medium: "Onest-medium-custom", sans-serif;
+$font-onest-regular: "Onest-regular-custom", sans-serif;
+
+// Layout
+$container-max-width:      1600px;
+$content-max-width:        1056px;
+$container-padding:        32px;
+$container-padding-tablet: 20px;
+$container-padding-mobile: 4px;
+
+$header-height:        68px;
+$header-height-tablet: 62px;
+$header-height-mobile: 54px;
+$header-radius:        16px;
+$header-margin:        8px;
+$header-margin-mobile: 4px;
+
+// Border radius
+$radius-sm:  8px;
+$radius-md:  12px;
+$radius-lg:  13px;
+$radius-xl:  16px;
+$radius-xxl: 23px;
+$radius-tag: 16px;
+
+// Breakpoints
+$bp-mobile:       768px;
+$bp-tablet-sm:    700px;
+$bp-tablet:       850px;
+$bp-tablet-lg:    1024px;
+$bp-desktop-sm:   1200px;
